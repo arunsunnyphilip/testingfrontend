@@ -1,4 +1,4 @@
-resource "aws_s3_bucket" "arownbux" {
+resource "aws_s3_bucket" "arownbuxx" {
   bucket = "arownbuxx"
 
   tags = {
@@ -42,12 +42,6 @@ resource "aws_s3_bucket_policy" "arownbuxx" {
 locals {
   s3_origin_id = "myS3Origin"
   my_domain    = "mydomain.com"
-}
-
-data "aws_acm_certificate" "my_domain" {
-  region   = "ap-south-1"
-  domain   = "*.${local.my_domain}"
-  statuses = ["ISSUED"]
 }
 
 resource "aws_cloudfront_origin_access_control" "default" {
